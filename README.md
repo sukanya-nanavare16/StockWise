@@ -101,3 +101,22 @@ Sukanya Nanavare
 B.Sc. Computer Science
 
 Final Year Academic Project
+
+
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Product Management
+![Product Management](screenshots/products.png)
+
+### Expiry Alerts
+![Expiry Alerts](screenshots/expiry-alerts.png)
+
+### Inventory Reports
+![Inventory Reports](screenshots/report1.1.png)
+![Inventory Reports](screenshots/report1.2.png)
