@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        .header {
+            background: #1e3a5f;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: #dbeafe;
+        }
+
+        .container {
+            padding: 30px 40px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 15px;
+            color: #777;
+        }
+
+        .card p {
+            margin: 15px 0 0;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .blue {
+            border-left: 5px solid #2563eb;
+        }
+
+        .orange {
+            border-left: 5px solid #f59e0b;
+        }
+
+        .red {
+            border-left: 5px solid #dc2626;
+        }
+
+        .green {
+            border-left: 5px solid #16a34a;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .filter-form input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-form button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .reset-btn {
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #333;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #555;
+            text-align: left;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .low-stock {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .in-stock {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .expired {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .expiring {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .fresh {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .add-product-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 40px 0;
+        }
+
+        .add-product-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 2px;
+        }
+
+        .edit-btn:hover {
+            filter: brightness(.92);
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .stock-btn {
+            background: #2878d0;
+        }
+
+        .action-buttons {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .charts-section {
+            margin-top: 30px;
+        }
+
+        .charts-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-box h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .chart-box canvas {
+            width: 100% !important;
+            max-height: 280px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>StockWise</h1>
+
+
+        {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+        <a href="{% url 'user_logout' %}" style="color: white; text-decoration: underline;">
+            Logout
+        </a>
+        {% endif %}
+
+
+        <p>Smart Inventory &amp; Expiry Management System</p>
+    </div>
+
+    <a href="{% url 'transaction_history' %}"
+        style="background: #2878d0; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+        Transaction History
+    </a>
+
+    <a href="{% url 'expiry_alerts' %}"
+        style="background: #e69500; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+        Expiry Alerts
+    </a>
+
+    <a href="{% url 'inventory_reports' %}"
+        style="background: #198754; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+        Inventory Reports
+    </a>
+
+
+    <a href="{% url 'download_inventory_pdf' %}"
+        style="display: inline-block; padding: 10px 16px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 6px; margin: 5px;">
+        Download PDF Report
+    </a>
+
+    <a href="{% url 'download_inventory_csv' %}"
+        style="display: inline-block; padding: 10px 16px; background-color: #198754; color: white; text-decoration: none; border-radius: 6px; margin: 5px;">
+        Download Excel/CSV Report
+    </a>
+
+    <a href="{% url 'add_product' %}" class="add-product-btn">+ Add Product</a>
+
+    <div class="container">
+        <div class="dashboard-cards">
+            <div class="card blue">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+            <div class="card orange">
+                <h3>Low Stock</h3>
+                <p>{{ low_stock_count }}</p>
+            </div>
+            <div class="card red">
+                <h3>Expiring Soon</h3>
+                <p>{{ expiring_count }}</p>
+            </div>
+            <div class="card green">
+                <h3>Expired Products</h3>
+                <p>{{ expired_count }}</p>
+            </div>
+        </div>
+
+        <div class="section">
+
+            <div class="charts-section">
+                <h2>Inventory Analytics</h2>
+
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3>Products by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="chart-box">
+                        <h3>Stock Quantity by Product</h3>
+                        <canvas id="stockChart"></canvas>
+                    </div>
+
+                    <div class="chart-box">
+                        <h3>Expiry Status</h3>
+                        <canvas id="expiryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Inventory Management</h2>
+            <form method="GET" class="filter-form">
+                <input type="text" name="search" placeholder="Search product or category..." value="{{ search_query }}">
+                <select name="category">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    {% if selected_category == category %}
+                    <option value="{{ category }}" selected>{{ category }}</option>
+                    {% else %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+                <button type="submit">Search</button>
+                <a href="/" class="reset-btn">Reset</a>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Expiry Date</th>
+                            <th>Stock Status</th>
+                            <th>Expiry Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.category }}</td>
+                            <td>{{ product.quantity }}</td>
+                            <td>₹{{ product.price }}</td>
+                            <td>{{ product.expiry_date|date:"d M Y" }}</td>
+                            <td>
+                                {% if product.stock_status == "Low Stock" %}
+                                <span class="badge low-stock">{{ product.stock_status }}</span>
+                                {% else %}
+                                <span class="badge in-stock">{{ product.stock_status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if product.expiry_status == "Expired" %}
+                                <span class="badge expired">{{ product.expiry_status }}</span>
+                                {% elif product.expiry_status == "Expiring Soon" %}
+                                <span class="badge expiring">{{ product.expiry_status }}</span>
+                                {% else %}
+                                <span class="badge fresh">{{ product.expiry_status }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="action-buttons">
+
+                                <a href="{% url 'edit_product' product.id %}" class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_product' product.id %}" class="edit-btn"
+                                    style="background: #dc3545;">
+                                    Delete
+                                </a>
+
+                                <a href="{% url 'stock_update' product.id %}" class="edit-btn stock-btn">
+                                    Stock
+                                </a>
+
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="empty-message">No products found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">StockWise © 2026 | Smart Inventory Management</div>
+
+    <!-- Django chart data -->
+    {{ category_labels|json_script:"category-labels" }}
+    {{ category_values|json_script:"category-values" }}
+
+    {{ product_labels|json_script:"product-labels" }}
+    {{ product_quantities|json_script:"product-quantities" }}
+
+    {{ expiry_labels|json_script:"expiry-labels" }}
+    {{ expiry_values|json_script:"expiry-values" }}
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const categoryLabels = JSON.parse(
+            document.getElementById("category-labels").textContent
+        );
+
+        const categoryValues = JSON.parse(
+            document.getElementById("category-values").textContent
+        );
+
+        const productLabels = JSON.parse(
+            document.getElementById("product-labels").textContent
+        );
+
+        const productQuantities = JSON.parse(
+            document.getElementById("product-quantities").textContent
+        );
+
+        const expiryLabels = JSON.parse(
+            document.getElementById("expiry-labels").textContent
+        );
+
+        const expiryValues = JSON.parse(
+            document.getElementById("expiry-values").textContent
+        );
+
+        // Products by Category
+        new Chart(document.getElementById("categoryChart"), {
+            type: "doughnut",
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: "Number of Products",
+                    data: categoryValues
+                }]
+            }
+        });
+
+        // Stock Quantity by Product
+        new Chart(document.getElementById("stockChart"), {
+            type: "bar",
+            data: {
+                labels: productLabels,
+                datasets: [{
+                    label: "Stock Quantity",
+                    data: productQuantities
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Expiry Status
+        new Chart(document.getElementById("expiryChart"), {
+            type: "pie",
+            data: {
+                labels: expiryLabels,
+                datasets: [{
+                    label: "Products",
+                    data: expiryValues
+                }]
+            }
+        });
+    </script>
+
+</body>
+
+</html>

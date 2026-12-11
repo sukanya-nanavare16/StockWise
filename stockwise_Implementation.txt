@@ -1,0 +1,38 @@
+## 9. Implementation
+
+The StockWise application was developed using Python and the Django web framework. SQLite was used to store product details and stock transaction records. The user interface was created using HTML, CSS, and JavaScript.
+
+The application is divided into different modules to make inventory management simple and organized.
+
+### 9.1 User Authentication
+
+The authentication module allows users to register, log in, and log out securely. Inventory management pages are accessible only to authenticated users.
+
+### 9.2 Dashboard
+
+The dashboard displays important inventory information, including total products, low-stock products, products expiring soon, and expired products. Charts are used to present inventory information visually.
+
+### 9.3 Product Management
+
+This module allows users to add new products, view product details, update existing products, and delete products. Each product contains its name, category, quantity, price, and expiry date.
+
+### 9.4 Stock Management
+
+The stock management module allows users to record stock-in and stock-out operations. The product quantity is updated according to the transaction, and each operation is recorded in the transaction history.
+
+### 9.5 Low Stock and Expiry Alerts
+
+The system identifies products with a quantity of five or less as low-stock products. It also identifies expired products and products that are approaching their expiry date within seven days.
+
+### 9.6 Search and Category Filter
+
+Users can search for products by name and filter products according to their category. This helps users find inventory items quickly.
+
+### 9.7 Inventory Reports
+
+The application provides inventory summaries, including category-wise product information, total quantity, and total inventory value.
+
+### 9.8 Report Download
+
+Users can download inventory reports in PDF and CSV formats. The PDF report is generated using the ReportLab library, while CSV export is implemented using Python's CSV functionality.
+

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - StockWise</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263238;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Add New Product</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Product Name</label>
+            <input type="text" name="name" required>
+
+            <label>Category</label>
+            <input type="text" name="category" required>
+
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="0" required>
+
+            <label>Price</label>
+            <input type="number" name="price" step="0.01" min="0" required>
+
+            <label>Expiry Date</label>
+            <input type="date" name="expiry_date" required>
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <a href="{% url 'product_list' %}">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+
+</html>

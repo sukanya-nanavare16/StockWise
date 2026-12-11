@@ -1,0 +1,12 @@
+# StockWise
+## Smart Inventory & Expiry Management System
+
+### Abstract
+
+StockWise is a web-based Smart Inventory and Expiry Management System developed using Python and Django. The application helps users manage product inventory, monitor stock quantities, and track product expiry dates efficiently.
+
+The system provides features such as product management, stock-in and stock-out operations, low-stock alerts, expiry notifications, transaction history, and inventory reports. It also includes a dashboard with summary cards and graphical representations of inventory data.
+
+StockWise allows users to search and filter products, view inventory details, and download reports in PDF and CSV formats. A login and registration system is included to provide secure access to inventory management features.
+
+The main objective of StockWise is to reduce manual inventory management efforts, improve stock monitoring, and help users avoid losses caused by expired products or insufficient stock.

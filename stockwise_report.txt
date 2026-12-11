@@ -1,0 +1,31 @@
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming language |
+| Django | Web application framework |
+| HTML | Structure of web pages |
+| CSS | Styling and layout |
+| JavaScript | Interactive dashboard charts |
+| Bootstrap | Responsive UI components, where used |
+| SQLite | Database for storing application data |
+| Chart.js | Displaying graphical inventory statistics |
+| ReportLab | Generating PDF inventory reports |
+| CSV Module | Exporting inventory data to CSV format |
+| Visual Studio Code | Development environment |
+
+## 4. Hardware and Software Requirements
+
+### Hardware Requirements
+- Computer or laptop
+- Minimum 4 GB RAM
+- Basic processor
+- Sufficient storage space
+
+### Software Requirements
+- Windows operating system
+- Python
+- Django
+- Visual Studio Code
+- Web browser
+- SQLite database

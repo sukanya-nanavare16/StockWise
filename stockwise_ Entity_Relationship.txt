@@ -1,0 +1,11 @@
+## 8. Entity Relationship (ER) Diagram
+
+The StockWise database consists of two entities: Product and StockTransaction.
+
+The Product entity stores information about inventory items, including product name, category, quantity, price, and expiry date.
+
+The StockTransaction entity stores the details of stock-in and stock-out operations. It contains the transaction type, quantity, and date of the transaction.
+
+The two entities are connected through a one-to-many relationship. A single product can have multiple stock transactions, while each stock transaction is associated with one product.
+
+The `product_id` field in the StockTransaction table acts as a foreign key referencing the Product table. If a product is deleted, its associated transaction records are also deleted.

@@ -1,0 +1,23 @@
+## 1. Objectives of the Project
+
+The main objectives of StockWise are:
+
+1. To develop a web-based inventory management system using Python and Django.
+2. To maintain product details, including name, category, quantity, price, and expiry date.
+3. To manage stock-in and stock-out operations efficiently.
+4. To identify products with low stock and display alerts.
+5. To monitor expired and soon-to-expire products.
+6. To maintain a history of stock transactions.
+7. To provide inventory reports in PDF and CSV formats.
+8. To display inventory information through a dashboard with charts and summary cards.
+9. To provide secure access through user login and registration.
+
+## 2. Scope of the Project
+
+StockWise is designed for small shops, grocery stores, and businesses that need a simple system to manage their inventory.
+
+The system allows users to add, update, and delete product details. Users can monitor available stock, track expiry dates, and identify products that require restocking. Search and category filtering help users find products quickly.
+
+The application also provides inventory summaries, transaction history, graphical reports, and downloadable PDF and CSV files.
+
+StockWise can be further enhanced in the future by adding barcode scanning, email or SMS notifications, supplier management, and cloud deployment.

@@ -1,0 +1,27 @@
+## 10. Testing and Results
+
+The StockWise application was tested to verify that its main features work correctly. Different test cases were performed to check product management, stock operations, alerts, authentication, and report generation.
+
+### 10.1 Test Cases
+
+| Sr. No. | Test Case | Expected Result | Status |
+|---|---|---|---|
+| 1 | User Registration | New user account is created successfully | Pass |
+| 2 | User Login | User is redirected to the dashboard after login | Pass |
+| 3 | Add Product | Product details are saved successfully | Pass |
+| 4 | Edit Product | Existing product details are updated | Pass |
+| 5 | Delete Product | Selected product is deleted | Pass |
+| 6 | Stock In | Product quantity increases | Pass |
+| 7 | Stock Out | Product quantity decreases | Pass |
+| 8 | Low Stock Alert | Products with quantity 5 or less are identified | Pass |
+| 9 | Expiry Alert | Expired and soon-to-expire products are identified | Pass |
+| 10 | Search and Filter | Products are displayed according to search and category | Pass |
+| 11 | PDF Report | Inventory report is downloaded in PDF format | Pass |
+| 12 | CSV Report | Inventory data is downloaded in CSV format | Pass |
+| 13 | Login Protection | Unauthenticated users are redirected to the login page | Pass |
+
+### 10.2 Results
+
+The testing process confirmed that the major features of StockWise function as expected. Product records can be managed, stock transactions are recorded, inventory alerts are displayed, and reports can be downloaded successfully.
+
+The application provides a simple and organized way to monitor stock quantity and product expiry information.

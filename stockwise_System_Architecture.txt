@@ -1,0 +1,18 @@
+## 7. System Architecture
+
+StockWise follows a client-server architecture. The user interacts with the application through a web browser. The Django framework processes user requests, performs the required operations, and communicates with the SQLite database to store and retrieve inventory information.
+
+The system consists of the following components:
+
+1. **User Interface:** Provides web pages for login, dashboard, product management, stock management, and reports using HTML, CSS, and JavaScript.
+2. **Application Layer:** Django handles user requests, business logic, authentication, product operations, stock transactions, and report generation.
+3. **Database Layer:** SQLite stores product details and stock transaction records.
+4. **Reporting Layer:** Generates inventory reports in PDF and CSV formats.
+
+The architecture allows users to manage inventory through a browser while Django handles the processing and database operations.
+
+### Architecture Flow
+
+User → Web Browser → Django Application → SQLite Database
+
+The processed information is then displayed to the user through the web browser.

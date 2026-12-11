@@ -1,0 +1,20 @@
+## 11. Conclusion
+
+StockWise: Smart Inventory & Expiry Management System was developed to simplify inventory management and reduce the difficulties of maintaining stock records manually.
+
+The application provides features such as product management, stock-in and stock-out operations, low-stock alerts, expiry tracking, search and category filtering, transaction history, inventory reports, and PDF and CSV downloads.
+
+The project helped in understanding the practical implementation of Python, Django, database management, and web development concepts. StockWise provides a simple and useful solution for managing inventory in small shops and businesses.
+
+## 12. Future Scope
+
+The StockWise application can be enhanced in the future by adding the following features:
+
+1. **Barcode Scanning:** To identify products and update stock quickly.
+2. **Email and SMS Notifications:** To notify users about low-stock and expiry alerts.
+3. **Supplier Management:** To maintain supplier details and purchase records.
+4. **Cloud Deployment:** To access the application from different devices through the internet.
+5. **Advanced Analytics:** To analyze stock movement and identify frequently sold products.
+6. **Multi-user Roles:** To provide different access permissions for administrators and staff.
+
+These enhancements can make StockWise more efficient, scalable, and suitable for larger inventory management requirements.

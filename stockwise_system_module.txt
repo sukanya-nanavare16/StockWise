@@ -1,0 +1,31 @@
+## 5. System Modules
+
+### 5.1 User Authentication Module
+This module provides user registration, login, and logout functionality. It restricts access to inventory management pages to authenticated users.
+
+### 5.2 Dashboard Module
+The dashboard displays important inventory information through summary cards and charts. It shows total products, low-stock products, expiring-soon products, and expired products.
+
+### 5.3 Product Management Module
+This module allows users to add, view, edit, and delete product details. Each product contains information such as product name, category, quantity, price, and expiry date.
+
+### 5.4 Stock Management Module
+This module manages stock-in and stock-out operations. It updates product quantities and records stock transactions.
+
+### 5.5 Low Stock Alert Module
+This module identifies products whose available quantity is 5 or less and displays them as low-stock items.
+
+### 5.6 Expiry Tracking Module
+This module monitors product expiry dates and classifies products as expired, expiring soon, or fresh. It helps users identify products that require attention.
+
+### 5.7 Search and Filter Module
+This module allows users to search for products by name and filter products according to their category.
+
+### 5.8 Transaction History Module
+This module maintains records of stock-in and stock-out transactions, allowing users to review previous inventory activities.
+
+### 5.9 Inventory Reports Module
+This module displays inventory summaries, category-wise information, total stock quantity, and total inventory value.
+
+### 5.10 Report Download Module
+This module allows users to download inventory reports in PDF and CSV formats for record-keeping and analysis.

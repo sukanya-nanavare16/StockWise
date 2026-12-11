@@ -1,0 +1,40 @@
+# 6. Database Design
+
+StockWise uses an SQLite database to store product details and stock transaction records. The database consists of two main tables: Product and StockTransaction.
+
+## 6.1 Product Table
+
+The Product table stores the details of each inventory item.
+
+| Field Name | Data Type | Description |
+|---|---|---|
+| id | Auto-generated Integer | Primary key |
+| name | CharField (100) | Name of the product |
+| category | CharField (50) | Product category |
+| quantity | Positive Integer | Available stock quantity |
+| price | Decimal (10,2) | Price of the product |
+| expiry_date | Date | Product expiry date |
+
+## 6.2 StockTransaction Table
+
+The StockTransaction table stores stock-in and stock-out records.
+
+| Field Name | Data Type | Description |
+|---|---|---|
+| id | Auto-generated Integer | Primary key |
+| product_id | Foreign Key | References the Product table |
+| transaction_type | CharField (3) | Stock In or Stock Out |
+| quantity | Positive Integer | Quantity involved in the transaction |
+| date | DateTime | Date and time of the transaction |
+
+## 6.3 Relationship Between Tables
+
+The StockTransaction table has a foreign key relationship with the Product table.
+
+One product can have multiple stock transactions. Each stock transaction belongs to one product.
+
+The relationship is:
+
+**Product (1) → StockTransaction (Many)**
+
+When a product is deleted, its associated stock transaction records are also deleted because the foreign key uses `on_delete=models.CASCADE`.
